@@ -83,3 +83,7 @@ def test_should_stop_at_max_steps():
     assert agent_utils.should_stop(
         6, 6, response
     )
+
+def test_should_stop_missing_tool_calls():
+    response = {"content": "Final answer"}
+    assert agent_utils.should_stop(1, 6, response)
