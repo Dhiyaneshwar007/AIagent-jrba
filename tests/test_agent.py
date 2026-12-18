@@ -95,3 +95,18 @@ def test_parse_nested_tool_call():
 
     assert name == "get_order"
     assert arguments == {"order_id": "KTS1004"}
+
+def test_trim_history_keeps_system():
+
+    messages = [
+        {"role": "system", "content": "Rules"},
+        {"role": "user", "content": "Hello"},
+        {"role": "assistant", "content": "Hi"},
+        {"role": "user", "content": "Order status"}
+    ]
+
+    result = agent_utils.trim_history(messages, 2)
+
+    assert len(result) == 2
+    assert result[0] == messages[0]
+    assert result[1] == messages[-1]
