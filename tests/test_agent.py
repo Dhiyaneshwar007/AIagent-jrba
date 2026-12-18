@@ -87,3 +87,11 @@ def test_should_stop_at_max_steps():
 def test_should_stop_missing_tool_calls():
     response = {"content": "Final answer"}
     assert agent_utils.should_stop(1, 6, response)
+
+def test_parse_nested_tool_call():
+    text = 'Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}'
+
+    name, arguments = agent_utils.parse_tool_call(text)
+
+    assert name == "get_order"
+    assert arguments == {"order_id": "KTS1004"}
