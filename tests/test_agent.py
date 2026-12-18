@@ -126,3 +126,10 @@ def test_repeated_call_different_arguments():
     assert not agent_utils.is_repeated_call(
         previous, current
     )
+
+def test_estimate_tokens_rounds_up():
+
+    assert agent_utils.estimate_tokens("hello") == 2
+    assert agent_utils.estimate_tokens("abcd") == 1
+    assert agent_utils.estimate_tokens("") == 0
+    assert agent_utils.estimate_tokens("a") == 1
