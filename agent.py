@@ -216,15 +216,15 @@ class Agent:
 
                     if "error" not in result:
 
-                        if name == "get_order":
+                        if "order_id" in result:
                             self.state["last_order_id"] = (
                                 result["order_id"]
                             )
 
-                        elif name == "calculate_refund":
+                        if name == "calculate_refund":
                             self.state["refund_quotes"][
                                 result["order_id"]
-                            ] = result
+                            ] = result["refund"]
 
                     self._trace(
                         "tool",
