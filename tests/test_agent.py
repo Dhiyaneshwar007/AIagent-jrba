@@ -110,3 +110,19 @@ def test_trim_history_keeps_system():
     assert len(result) == 2
     assert result[0] == messages[0]
     assert result[1] == messages[-1]
+
+def test_repeated_call_different_arguments():
+
+    previous = {
+        "name": "get_order",
+        "arguments": {"order_id": "KTS1004"}
+    }
+
+    current = {
+        "name": "get_order",
+        "arguments": {"order_id": "KTS1013"}
+    }
+
+    assert not agent_utils.is_repeated_call(
+        previous, current
+    )
