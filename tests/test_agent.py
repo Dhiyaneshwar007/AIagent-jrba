@@ -133,3 +133,12 @@ def test_estimate_tokens_rounds_up():
     assert agent_utils.estimate_tokens("abcd") == 1
     assert agent_utils.estimate_tokens("") == 0
     assert agent_utils.estimate_tokens("a") == 1
+
+def test_redact_phone():
+
+    text = "Contact me at 9876543210"
+
+    result = agent_utils.redact_phone(text)
+
+    assert result == "Contact me at XXXXXX3210"
+    assert "9876543210" not in result
