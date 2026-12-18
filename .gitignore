@@ -3,3 +3,40 @@ __pycache__/
 out/
 .env
 .pytest_cache/
+
+@'
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated output
+out/
+
+# Backup files
+*.bak
+
+# Local development scripts
+check_gemini_*.py
+test_gemini_connection.py
+
+# IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding utf8 .gitignore

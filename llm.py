@@ -162,7 +162,7 @@ class RuleLLM:
 class OllamaLLM:
     """Optional: a free model on your own laptop. Install Ollama, run `ollama pull qwen2.5:3b`, keep Ollama open."""
 
-    def __init__(self, model="qwen2.5:3b", url="http://localhost:11434/api/chat", timeout=120):
+    def __init__(self, model="qwen2.5:3b", url="http://localhost:11434/api/chat", timeout=300):
         self.model, self.url, self.timeout = model, url, timeout
 
     def chat(self, messages, tools=None):
