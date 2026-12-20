@@ -164,7 +164,12 @@ def render_refund_dashboard(trace):
     })
 
     st.bar_chart(
-        activity.set_index("Action")
+        activity,
+        x="Action",
+        y="Count",
+        horizontal=True,
+        color="#58a6ff",
+        height=250
     )
 
     st.divider()

@@ -1,4 +1,4 @@
-
+import os
 import time
 
 import streamlit as st
@@ -53,11 +53,17 @@ h1, h2, h3 {
 
 
 # Provider configuration
+DEPLOYMENT_MODE = os.getenv(
+    "DEPLOYMENT_MODE", "local"
+).strip().lower()
+
 PROVIDERS = {
-    "RuleLLM - Lightweight": "rule",
-    "Gemini - Cloud AI": "gemini",
-    "Qwen - Local AI": "ollama"
+    "RuleLLM - Lightweight": "rule"
 }
+
+if DEPLOYMENT_MODE != "cloud":
+    PROVIDERS["Gemini - Cloud AI"] = "gemini"
+    PROVIDERS["Qwen - Local AI"] = "ollama"
 
 
 # Sidebar
@@ -179,7 +185,7 @@ with st.expander("💳 Refund & Escalation Dashboard"):
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
-    st.metric("AI Providers", 3)
+    st.metric("AI Providers", len(PROVIDERS))
 
 with col2:
     st.metric("Agent Tools", 6)
