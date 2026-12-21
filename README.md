@@ -3,6 +3,23 @@ AI Agent for Kurinji Tiffin Service
 
 # 🌸 Kurinji AI — Intelligent Customer Support Agent
 
+
+## 🌐 Live Demo
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://kurinji-ai.streamlit.app)
+
+**Live Application:** https://kurinji-ai.streamlit.app
+
+The public demo uses RuleLLM for reliable,
+API-independent execution.
+
+Gemini and Qwen are available when running
+the project locally with the required configuration.
+
+All customer records, refunds and escalations
+are simulated for demonstration purposes.
+
+
 An agentic AI customer support system that combines
 multi-LLM integration, Retrieval-Augmented Generation
 (RAG), autonomous tool calling, deterministic business
